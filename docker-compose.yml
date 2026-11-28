@@ -36,7 +36,7 @@ services:
       retries: 10
 
   minio:
-    image: minio/minio:latest
+    image: dappros/minio:RELEASE.2025-09-07T16-13-09Z
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER}
@@ -45,14 +45,17 @@ services:
     volumes: [miniodata:/data]
 
   minio-init:
-    image: minio/mc:latest
+    image: amazon/aws-cli:latest
     depends_on: [minio]
     environment:
-      U: ${MINIO_ROOT_USER}
-      P: ${MINIO_ROOT_PASSWORD}
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+      AWS_DEFAULT_REGION: us-east-1
     entrypoint: >
-      sh -c "until mc alias set local http://minio:9000 $$U $$P; do sleep 2; done;
-      mc mb -p local/lake local/mlflow; exit 0"
+      sh -c "until aws --endpoint-url http://minio:9000 s3 ls; do sleep 2; done;
+      for b in lake mlflow; do
+      aws --endpoint-url http://minio:9000 s3api head-bucket --bucket $$b 2>/dev/null
+      || aws --endpoint-url http://minio:9000 s3 mb s3://$$b; done; exit 0"
 
   redpanda:
     image: redpandadata/redpanda:v24.1.7

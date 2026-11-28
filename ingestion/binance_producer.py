@@ -30,18 +30,24 @@ async def run() -> None:
     streams = "/".join(f"{s.lower()}@trade" for s in symbols)
     url = f"{os.environ['BINANCE_WS']}/{streams}"
     producer = Producer({"bootstrap.servers": os.environ["KAFKA_BOOTSTRAP"], "linger.ms": 50})
-    while True:
-        try:
-            async with websockets.connect(url, ping_interval=20) as ws:
-                async for raw in ws:
-                    rec = normalize(json.loads(raw))
-                    if rec:
-                        producer.produce(TOPIC, key=rec["symbol"], value=json.dumps(rec))
-                        producer.poll(0)
-        except Exception as exc:  # reconnect with backoff; log and continue
-            print(f"ws error: {exc!r}; reconnecting in 5s")
-            await asyncio.sleep(5)
+    try:
+        while True:
+            try:
+                async with websockets.connect(url, ping_interval=20, ping_timeout=60) as ws:
+                    async for raw in ws:
+                        rec = normalize(json.loads(raw))
+                        if rec:
+                            producer.produce(TOPIC, key=rec["symbol"], value=json.dumps(rec))
+                            producer.poll(0)
+            except Exception as exc:
+                print(f"ws error: {exc!r}; reconnecting in 5s")
+                await asyncio.sleep(5)
+    finally:
+        producer.flush(5)
 
 
 if __name__ == "__main__":
-    asyncio.run(run())
+    try:
+        asyncio.run(run())
+    except KeyboardInterrupt:
+        pass

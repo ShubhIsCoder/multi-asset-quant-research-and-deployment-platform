@@ -17,6 +17,7 @@ def main() -> None:
         .option("kafka.bootstrap.servers", os.environ["KAFKA_BOOTSTRAP"])
         .option("subscribe", TOPIC)
         .option("startingOffsets", "earliest")
+        .option("maxOffsetsPerTrigger", 10000)
         .load()
     )
     bronze = raw.select(
@@ -33,6 +34,10 @@ def main() -> None:
         .outputMode("append")
         .start(PATH)
         .awaitTermination()
+    )
+    (        bronze.writeStream.format("delta")
+        .trigger(processingTime="10 seconds")
+        .option("checkpointLocation", CKPT)
     )
 
 

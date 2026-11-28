@@ -22,5 +22,7 @@ def get_spark(app: str) -> SparkSession:
         .config("spark.hadoop.fs.s3a.path.style.access", "true")
         .config("spark.hadoop.fs.s3a.connection.ssl.enabled", "false")
         .config("spark.sql.shuffle.partitions", "4")
+        .config("spark.driver.memory", "2g")
+        .config("spark.databricks.delta.snapshotPartitions", "4")
     )
     return configure_spark_with_delta_pip(builder, extra_packages=PACKAGES).getOrCreate()
