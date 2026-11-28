@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 
 
-def frac_diff_ffd(x: pd.Series, d: float, thresh: float = 1e-4, max_width: int = 200) -> pd.Series:
+def frac_diff_ffd(x: pd.Series, d: float, thresh: float = 1e-3, max_width: int = 200) -> pd.Series:
     """Fixed-width-window fractional differentiation (Lopez de Prado). d=1 equals diff()."""
     w = [1.0]
     k = 1
