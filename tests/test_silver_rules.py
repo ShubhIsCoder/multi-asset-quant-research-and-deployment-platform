@@ -64,3 +64,27 @@ def test_trade_id_gap_detection(spark):
     df = spark.createDataFrame(rows, "symbol string, trade_id long")
     row = quality.trade_id_gaps(df).collect()[0]
     assert row["missing_trades"] == 4 and row["n_gaps"] == 2 and row["max_gap"] == 2
+
+
+def test_dollar_bars_close_on_threshold_and_drop_open_bar(spark):
+    from pipelines import gold_dollar_bars as gold
+
+    prices = [300.0, 500.0, 400.0, 600.0, 500.0, 100.0]  # qty=1, so dollars == price
+    rows = [
+        ("BTCUSDT", i + 1, p, 1.0, i % 2 == 0, datetime(2026, 1, 1, 0, 0, i),
+         datetime(2026, 1, 1, 0, 1, 0))
+        for i, p in enumerate(prices)
+    ]
+    trades = spark.createDataFrame(
+        rows,
+        "symbol string, trade_id long, price double, qty double, is_buyer_maker boolean, "
+        "trade_time timestamp, bronze_ingest_time timestamp",
+    )
+    bars = gold.build_bars(trades, {"BTCUSDT": 1000.0}).orderBy("bar_id").collect()
+    assert len(bars) == 2  # the 3rd, still-forming bar is dropped
+    b0, b1 = bars
+    assert (b0["open"], b0["high"], b0["low"], b0["close"], b0["n_trades"]) == (
+        300.0, 500.0, 300.0, 400.0, 3)
+    assert (b1["open"], b1["close"], b1["n_trades"], b1["dollar_volume"]) == (
+        600.0, 500.0, 2, 1100.0)
+    assert gold.check_bars(gold.build_bars(trades, {"BTCUSDT": 1000.0})) == 0
