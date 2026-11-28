@@ -1,0 +1,124 @@
+name: quantlab
+
+x-s3-env: &s3-env
+  AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
+  AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+  AWS_DEFAULT_REGION: us-east-1
+  S3_ENDPOINT: ${S3_ENDPOINT}
+  MLFLOW_S3_ENDPOINT_URL: ${S3_ENDPOINT}
+
+x-airflow: &airflow
+  build: ./docker/airflow
+  environment:
+    <<: *s3-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres/airflow
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./pipelines:/opt/airflow/pipelines
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [miniodata:/data]
+
+  minio-init:
+    image: minio/mc:latest
+    depends_on: [minio]
+    environment:
+      U: ${MINIO_ROOT_USER}
+      P: ${MINIO_ROOT_PASSWORD}
+    entrypoint: >
+      sh -c "until mc alias set local http://minio:9000 $$U $$P; do sleep 2; done;
+      mc mb -p local/lake local/mlflow; exit 0"
+
+  redpanda:
+    image: redpandadata/redpanda:v24.1.7
+    command: >
+      redpanda start --mode dev-container --smp 1 --memory 1G
+      --kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:19092
+      --advertise-kafka-addr internal://redpanda:9092,external://localhost:19092
+    ports: ["19092:19092", "8081:8081"]
+    volumes: [redpandadata:/var/lib/redpanda/data]
+
+  console:
+    image: redpandadata/console:v2.6.0
+    environment:
+      KAFKA_BROKERS: redpanda:9092
+    ports: ["8080:8080"]
+    depends_on: [redpanda]
+
+  spark:
+    build: ./docker/spark
+    working_dir: /workspace
+    command: tail -f /dev/null
+    environment:
+      <<: *s3-env
+      KAFKA_BOOTSTRAP: ${KAFKA_BOOTSTRAP}
+      BINANCE_WS: ${BINANCE_WS}
+      SYMBOLS: ${SYMBOLS}
+      PYTHONPATH: /workspace
+    volumes: [".:/workspace"]
+    ports: ["4040:4040"]
+    depends_on: [redpanda, minio]
+
+  mlflow:
+    build: ./docker/mlflow
+    environment:
+      <<: *s3-env
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres/mlflow
+      --artifacts-destination s3://mlflow/ --serve-artifacts
+    ports: ["5000:5000"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  airflow-init:
+    <<: *airflow
+    command: >
+      bash -c "airflow db migrate && airflow users create --username admin --password admin
+      --firstname Quant --lastname Lab --role Admin --email admin@example.com || true"
+
+  airflow-web:
+    <<: *airflow
+    command: webserver
+    ports: ["8082:8080"]
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-scheduler:
+    <<: *airflow
+    command: scheduler
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
+  miniodata:
+  redpandadata:
