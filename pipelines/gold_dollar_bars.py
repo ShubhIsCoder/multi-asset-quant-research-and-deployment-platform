@@ -52,6 +52,7 @@ def build_bars(trades: DataFrame, thresholds: dict[str, float]) -> DataFrame:
         .filter(F.col("close_cum") >= (F.col("bar_id") + 1) * F.col("threshold"))
         .withColumn("vwap", F.col("dollar_volume") / F.col("volume"))
         .withColumn("bar_version", F.lit(BAR_VERSION))
+        .withColumn("known_time_source", F.lit("observed"))
         .drop("close_cum")
     )
     return bars

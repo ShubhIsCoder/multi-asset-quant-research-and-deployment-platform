@@ -88,3 +88,38 @@ def test_dollar_bars_close_on_threshold_and_drop_open_bar(spark):
     assert (b1["open"], b1["close"], b1["n_trades"], b1["dollar_volume"]) == (
         600.0, 500.0, 2, 1100.0)
     assert gold.check_bars(gold.build_bars(trades, {"BTCUSDT": 1000.0})) == 0
+
+
+def test_pandas_builder_matches_spark_builder(spark):
+    """History (pandas, streaming) and live (Spark) bars must be the same bars."""
+    import numpy as np
+    import pandas as pd
+
+    from pipelines import gold_dollar_bars as gold
+    from pipelines.pandas_bars import BarBuilder
+
+    rng = np.random.default_rng(7)
+    n = 4000
+    price = 100 * np.exp(np.cumsum(rng.normal(0, 0.0005, n)))
+    qty = rng.uniform(0.01, 2.0, n)
+    maker = rng.random(n) < 0.5
+    t = pd.Timestamp("2026-01-01") + pd.to_timedelta(np.cumsum(rng.integers(1, 40, n)), unit="ms")
+    thr = float((price * qty).sum() / 50)
+
+    pdf = pd.DataFrame({"price": price, "qty": qty, "time": t, "is_buyer_maker": maker})
+    b = BarBuilder("X", thr)
+    mine = pd.concat([b.update(pdf.iloc[i:i + 500]) for i in range(0, n, 500)], ignore_index=True)
+
+    rows = [("X", i + 1, float(price[i]), float(qty[i]), bool(maker[i]), t[i].to_pydatetime(),
+             t[i].to_pydatetime()) for i in range(n)]
+    trades = spark.createDataFrame(
+        rows, "symbol string, trade_id long, price double, qty double, is_buyer_maker boolean, "
+              "trade_time timestamp, bronze_ingest_time timestamp")
+    theirs = gold.build_bars(trades, {"X": thr}).orderBy("bar_start").toPandas()
+
+    assert len(mine) == len(theirs) > 30
+    for col in ("bar_id", "n_trades"):
+        assert (mine[col].to_numpy() == theirs[col].to_numpy()).all()
+    for col in ("open", "high", "low", "close", "volume", "dollar_volume", "taker_buy_volume"):
+        assert np.allclose(mine[col], theirs[col]), col
+    assert (mine["bar_start"].to_numpy() == theirs["bar_start"].to_numpy()).all()
