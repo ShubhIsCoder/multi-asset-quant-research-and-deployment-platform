@@ -1,0 +1,1538 @@
+{
+ "spec_hash": "374cba88a8cf",
+ "n_trials": 18,
+ "sr_var_across_trials": 0.009238072986995416,
+ "passing_cells": [],
+ "cells": [
+  {
+   "horizon": 10,
+   "width": 2.0,
+   "n_labels": 6199,
+   "primary": {
+    "metrics": {
+     "max_drawdown": 2.5278737214816998,
+     "n_trades": 1038,
+     "hit_rate": 0.4296724470134875,
+     "gross_mean": -3.3345140839336206e-05,
+     "net_mean": -0.0024333451408393354,
+     "net_total": -2.52581225619123,
+     "net_sharpe_trade": -0.40838095487138226,
+     "net_sharpe_ann": -33.58193450681819,
+     "auc": 0.5097219796440899
+    }
+   },
+   "low_cost_sensitivity": {
+    "metrics": {
+     "max_drawdown": 0.679273721481694,
+     "n_trades": 1038,
+     "hit_rate": 0.4903660886319846,
+     "gross_mean": -3.3345140839336206e-05,
+     "net_mean": -0.0006333451408393362,
+     "net_total": -0.657412256191231,
+     "net_sharpe_trade": -0.10629239931409944,
+     "net_sharpe_ann": -8.740624041742725,
+     "auc": 0.5097219796440899
+    }
+   },
+   "p_auc": 0.2857142857142857,
+   "p_gross": 0.6190476190476191,
+   "null_auc_mean": 0.5014553325823938,
+   "symbol": "BTCUSDT",
+   "deflated_sharpe": 0.0,
+   "gate": {
+    "symbol": "BTCUSDT h=10 w=2.0",
+    "passed": false,
+    "checks": [
+     {
+      "check": "enough_trades",
+      "value": 1038,
+      "required": ">= 300",
+      "passed": true
+     },
+     {
+      "check": "auc_beats_null",
+      "value": 0.2857142857142857,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "gross_edge_beats_null",
+      "value": 0.6190476190476191,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "net_edge_positive_bp",
+      "value": -24.333451408393355,
+      "required": "> 0.0",
+      "passed": false
+     },
+     {
+      "check": "deflated_sharpe",
+      "value": 0.0,
+      "required": ">= 0.95",
+      "passed": false
+     },
+     {
+      "check": "drawdown_ok",
+      "value": 2.5278737214816998,
+      "required": "<= 0.3",
+      "passed": false
+     },
+     {
+      "check": "null_control_sane",
+      "value": 0.5014553325823938,
+      "required": "in [0.45, 0.55]",
+      "passed": true
+     }
+    ]
+   },
+   "low_cost_net_bp": -6.333451408393362
+  },
+  {
+   "horizon": 10,
+   "width": 3.0,
+   "n_labels": 6199,
+   "primary": {
+    "metrics": {
+     "max_drawdown": 1.9151631636872088,
+     "n_trades": 782,
+     "hit_rate": 0.37851662404092073,
+     "gross_mean": -4.905775407574329e-05,
+     "net_mean": -0.002449057754075743,
+     "net_total": -1.9151631636872308,
+     "net_sharpe_trade": -0.3368454761748338,
+     "net_sharpe_ann": -24.042279904754444,
+     "auc": 0.5103153574683464
+    }
+   },
+   "low_cost_sensitivity": {
+    "metrics": {
+     "max_drawdown": 0.5646294339590155,
+     "n_trades": 782,
+     "hit_rate": 0.4578005115089514,
+     "gross_mean": -4.905775407574329e-05,
+     "net_mean": -0.0006490577540757436,
+     "net_total": -0.5075631636872314,
+     "net_sharpe_trade": -0.08927195280420092,
+     "net_sharpe_ann": -6.371768151188192,
+     "auc": 0.5103153574683464
+    }
+   },
+   "p_auc": 0.23809523809523808,
+   "p_gross": 0.6190476190476191,
+   "null_auc_mean": 0.4972294037376924,
+   "symbol": "BTCUSDT",
+   "deflated_sharpe": 0.0,
+   "gate": {
+    "symbol": "BTCUSDT h=10 w=3.0",
+    "passed": false,
+    "checks": [
+     {
+      "check": "enough_trades",
+      "value": 782,
+      "required": ">= 300",
+      "passed": true
+     },
+     {
+      "check": "auc_beats_null",
+      "value": 0.23809523809523808,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "gross_edge_beats_null",
+      "value": 0.6190476190476191,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "net_edge_positive_bp",
+      "value": -24.490577540757428,
+      "required": "> 0.0",
+      "passed": false
+     },
+     {
+      "check": "deflated_sharpe",
+      "value": 0.0,
+      "required": ">= 0.95",
+      "passed": false
+     },
+     {
+      "check": "drawdown_ok",
+      "value": 1.9151631636872088,
+      "required": "<= 0.3",
+      "passed": false
+     },
+     {
+      "check": "null_control_sane",
+      "value": 0.4972294037376924,
+      "required": "in [0.45, 0.55]",
+      "passed": true
+     }
+    ]
+   },
+   "low_cost_net_bp": -6.490577540757435
+  },
+  {
+   "horizon": 10,
+   "width": 4.0,
+   "n_labels": 6199,
+   "primary": {
+    "metrics": {
+     "max_drawdown": 1.752745546366944,
+     "n_trades": 673,
+     "hit_rate": 0.3655274888558692,
+     "gross_mean": -0.00020437674051554752,
+     "net_mean": -0.0026043767405155467,
+     "net_total": -1.752745546366963,
+     "net_sharpe_trade": -0.34862600818073214,
+     "net_sharpe_ann": -23.08388322145164,
+     "auc": 0.5053669202546219
+    }
+   },
+   "low_cost_sensitivity": {
+    "metrics": {
+     "max_drawdown": 0.5464985156748002,
+     "n_trades": 673,
+     "hit_rate": 0.45022288261515603,
+     "gross_mean": -0.00020437674051554752,
+     "net_mean": -0.0008043767405155474,
+     "net_total": -0.5413455463669634,
+     "net_sharpe_trade": -0.1076751484364172,
+     "net_sharpe_ann": -7.1295901454092885,
+     "auc": 0.5053669202546219
+    }
+   },
+   "p_auc": 0.5714285714285714,
+   "p_gross": 0.6190476190476191,
+   "null_auc_mean": 0.509475780094801,
+   "symbol": "BTCUSDT",
+   "deflated_sharpe": 0.0,
+   "gate": {
+    "symbol": "BTCUSDT h=10 w=4.0",
+    "passed": false,
+    "checks": [
+     {
+      "check": "enough_trades",
+      "value": 673,
+      "required": ">= 300",
+      "passed": true
+     },
+     {
+      "check": "auc_beats_null",
+      "value": 0.5714285714285714,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "gross_edge_beats_null",
+      "value": 0.6190476190476191,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "net_edge_positive_bp",
+      "value": -26.043767405155467,
+      "required": "> 0.0",
+      "passed": false
+     },
+     {
+      "check": "deflated_sharpe",
+      "value": 0.0,
+      "required": ">= 0.95",
+      "passed": false
+     },
+     {
+      "check": "drawdown_ok",
+      "value": 1.752745546366944,
+      "required": "<= 0.3",
+      "passed": false
+     },
+     {
+      "check": "null_control_sane",
+      "value": 0.509475780094801,
+      "required": "in [0.45, 0.55]",
+      "passed": true
+     }
+    ]
+   },
+   "low_cost_net_bp": -8.043767405155474
+  },
+  {
+   "horizon": 20,
+   "width": 2.0,
+   "n_labels": 6189,
+   "primary": {
+    "metrics": {
+     "max_drawdown": 2.2354445137759047,
+     "n_trades": 890,
+     "hit_rate": 0.47415730337078654,
+     "gross_mean": -0.00010666467135973997,
+     "net_mean": -0.002506664671359739,
+     "net_total": -2.230931557510168,
+     "net_sharpe_trade": -0.38310294564991687,
+     "net_sharpe_ann": -29.17104907372943,
+     "auc": 0.5083695261252648
+    }
+   },
+   "low_cost_sensitivity": {
+    "metrics": {
+     "max_drawdown": 0.6451290464929348,
+     "n_trades": 890,
+     "hit_rate": 0.48651685393258426,
+     "gross_mean": -0.00010666467135973997,
+     "net_mean": -0.00070666467135974,
+     "net_total": -0.6289315575101686,
+     "net_sharpe_trade": -0.10800220718704749,
+     "net_sharpe_ann": -8.223736522254379,
+     "auc": 0.5083695261252648
+    }
+   },
+   "p_auc": 0.47619047619047616,
+   "p_gross": 0.6666666666666666,
+   "null_auc_mean": 0.5058844515150459,
+   "symbol": "BTCUSDT",
+   "deflated_sharpe": 0.0,
+   "gate": {
+    "symbol": "BTCUSDT h=20 w=2.0",
+    "passed": false,
+    "checks": [
+     {
+      "check": "enough_trades",
+      "value": 890,
+      "required": ">= 300",
+      "passed": true
+     },
+     {
+      "check": "auc_beats_null",
+      "value": 0.47619047619047616,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "gross_edge_beats_null",
+      "value": 0.6666666666666666,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "net_edge_positive_bp",
+      "value": -25.06664671359739,
+      "required": "> 0.0",
+      "passed": false
+     },
+     {
+      "check": "deflated_sharpe",
+      "value": 0.0,
+      "required": ">= 0.95",
+      "passed": false
+     },
+     {
+      "check": "drawdown_ok",
+      "value": 2.2354445137759047,
+      "required": "<= 0.3",
+      "passed": false
+     },
+     {
+      "check": "null_control_sane",
+      "value": 0.5058844515150459,
+      "required": "in [0.45, 0.55]",
+      "passed": true
+     }
+    ]
+   },
+   "low_cost_net_bp": -7.0666467135974
+  },
+  {
+   "horizon": 20,
+   "width": 3.0,
+   "n_labels": 6189,
+   "primary": {
+    "metrics": {
+     "max_drawdown": 1.2676488172240894,
+     "n_trades": 575,
+     "hit_rate": 0.4782608695652174,
+     "gross_mean": 0.00023465844365052853,
+     "net_mean": -0.0021653415563494707,
+     "net_total": -1.2450713949009458,
+     "net_sharpe_trade": -0.26268267035107085,
+     "net_sharpe_ann": -16.07706983260258,
+     "auc": 0.517627579357631
+    }
+   },
+   "low_cost_sensitivity": {
+    "metrics": {
+     "max_drawdown": 0.46044420306807854,
+     "n_trades": 575,
+     "hit_rate": 0.5165217391304348,
+     "gross_mean": 0.00023465844365052853,
+     "net_mean": -0.0003653415563494715,
+     "net_total": -0.21007139490094612,
+     "net_sharpe_trade": -0.04432044234808317,
+     "net_sharpe_ann": -2.712561303300551,
+     "auc": 0.517627579357631
+    }
+   },
+   "p_auc": 0.19047619047619047,
+   "p_gross": 0.42857142857142855,
+   "null_auc_mean": 0.5017138800697973,
+   "symbol": "BTCUSDT",
+   "deflated_sharpe": 0.0,
+   "gate": {
+    "symbol": "BTCUSDT h=20 w=3.0",
+    "passed": false,
+    "checks": [
+     {
+      "check": "enough_trades",
+      "value": 575,
+      "required": ">= 300",
+      "passed": true
+     },
+     {
+      "check": "auc_beats_null",
+      "value": 0.19047619047619047,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "gross_edge_beats_null",
+      "value": 0.42857142857142855,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "net_edge_positive_bp",
+      "value": -21.653415563494708,
+      "required": "> 0.0",
+      "passed": false
+     },
+     {
+      "check": "deflated_sharpe",
+      "value": 0.0,
+      "required": ">= 0.95",
+      "passed": false
+     },
+     {
+      "check": "drawdown_ok",
+      "value": 1.2676488172240894,
+      "required": "<= 0.3",
+      "passed": false
+     },
+     {
+      "check": "null_control_sane",
+      "value": 0.5017138800697973,
+      "required": "in [0.45, 0.55]",
+      "passed": true
+     }
+    ]
+   },
+   "low_cost_net_bp": -3.653415563494715
+  },
+  {
+   "horizon": 20,
+   "width": 4.0,
+   "n_labels": 6189,
+   "primary": {
+    "metrics": {
+     "max_drawdown": 1.2178796089353443,
+     "n_trades": 428,
+     "hit_rate": 0.4182242990654206,
+     "gross_mean": -0.0003064269663800817,
+     "net_mean": -0.002706426966380081,
+     "net_total": -1.1583507416106746,
+     "net_sharpe_trade": -0.285960900891742,
+     "net_sharpe_ann": -15.099761733178958,
+     "auc": 0.5081328201677893
+    }
+   },
+   "low_cost_sensitivity": {
+    "metrics": {
+     "max_drawdown": 0.5266347426553664,
+     "n_trades": 428,
+     "hit_rate": 0.4672897196261682,
+     "gross_mean": -0.0003064269663800817,
+     "net_mean": -0.0009064269663800821,
+     "net_total": -0.3879507416106751,
+     "net_sharpe_trade": -0.09577301553616557,
+     "net_sharpe_ann": -5.057158900235891,
+     "auc": 0.5081328201677893
+    }
+   },
+   "p_auc": 0.3333333333333333,
+   "p_gross": 0.8571428571428571,
+   "null_auc_mean": 0.49805195853575424,
+   "symbol": "BTCUSDT",
+   "deflated_sharpe": 0.0,
+   "gate": {
+    "symbol": "BTCUSDT h=20 w=4.0",
+    "passed": false,
+    "checks": [
+     {
+      "check": "enough_trades",
+      "value": 428,
+      "required": ">= 300",
+      "passed": true
+     },
+     {
+      "check": "auc_beats_null",
+      "value": 0.3333333333333333,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "gross_edge_beats_null",
+      "value": 0.8571428571428571,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "net_edge_positive_bp",
+      "value": -27.06426966380081,
+      "required": "> 0.0",
+      "passed": false
+     },
+     {
+      "check": "deflated_sharpe",
+      "value": 0.0,
+      "required": ">= 0.95",
+      "passed": false
+     },
+     {
+      "check": "drawdown_ok",
+      "value": 1.2178796089353443,
+      "required": "<= 0.3",
+      "passed": false
+     },
+     {
+      "check": "null_control_sane",
+      "value": 0.49805195853575424,
+      "required": "in [0.45, 0.55]",
+      "passed": true
+     }
+    ]
+   },
+   "low_cost_net_bp": -9.06426966380082
+  },
+  {
+   "horizon": 40,
+   "width": 2.0,
+   "n_labels": 6169,
+   "primary": {
+    "metrics": {
+     "max_drawdown": 2.1594181884046044,
+     "n_trades": 868,
+     "hit_rate": 0.4804147465437788,
+     "gross_mean": -8.034660233216874e-05,
+     "net_mean": -0.0024803466023321685,
+     "net_total": -2.152940850824322,
+     "net_sharpe_trade": -0.3687301617497625,
+     "net_sharpe_ann": -27.727459510557214,
+     "auc": 0.5004542972493846
+    }
+   },
+   "low_cost_sensitivity": {
+    "metrics": {
+     "max_drawdown": 0.6240785847730999,
+     "n_trades": 868,
+     "hit_rate": 0.4861751152073733,
+     "gross_mean": -8.034660233216874e-05,
+     "net_mean": -0.0006803466023321689,
+     "net_total": -0.5905408508243226,
+     "net_sharpe_trade": -0.10114082946631915,
+     "net_sharpe_ann": -7.605502735614881,
+     "auc": 0.5004542972493846
+    }
+   },
+   "p_auc": 0.47619047619047616,
+   "p_gross": 0.47619047619047616,
+   "null_auc_mean": 0.49706664841875375,
+   "symbol": "BTCUSDT",
+   "deflated_sharpe": 0.0,
+   "gate": {
+    "symbol": "BTCUSDT h=40 w=2.0",
+    "passed": false,
+    "checks": [
+     {
+      "check": "enough_trades",
+      "value": 868,
+      "required": ">= 300",
+      "passed": true
+     },
+     {
+      "check": "auc_beats_null",
+      "value": 0.47619047619047616,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "gross_edge_beats_null",
+      "value": 0.47619047619047616,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "net_edge_positive_bp",
+      "value": -24.803466023321686,
+      "required": "> 0.0",
+      "passed": false
+     },
+     {
+      "check": "deflated_sharpe",
+      "value": 0.0,
+      "required": ">= 0.95",
+      "passed": false
+     },
+     {
+      "check": "drawdown_ok",
+      "value": 2.1594181884046044,
+      "required": "<= 0.3",
+      "passed": false
+     },
+     {
+      "check": "null_control_sane",
+      "value": 0.49706664841875375,
+      "required": "in [0.45, 0.55]",
+      "passed": true
+     }
+    ]
+   },
+   "low_cost_net_bp": -6.803466023321689
+  },
+  {
+   "horizon": 40,
+   "width": 3.0,
+   "n_labels": 6169,
+   "primary": {
+    "metrics": {
+     "max_drawdown": 1.3154690274558063,
+     "n_trades": 504,
+     "hit_rate": 0.48412698412698413,
+     "gross_mean": -0.00014610500624053234,
+     "net_mean": -0.0025461050062405314,
+     "net_total": -1.2832369231452279,
+     "net_sharpe_trade": -0.2768039617192448,
+     "net_sharpe_ann": -15.860947336258144,
+     "auc": 0.5056069826482588
+    }
+   },
+   "low_cost_sensitivity": {
+    "metrics": {
+     "max_drawdown": 0.4303040089112323,
+     "n_trades": 504,
+     "hit_rate": 0.4861111111111111,
+     "gross_mean": -0.00014610500624053234,
+     "net_mean": -0.0007461050062405326,
+     "net_total": -0.3760369231452284,
+     "net_sharpe_trade": -0.08111402360851051,
+     "net_sharpe_ann": -4.647857092419418,
+     "auc": 0.5056069826482588
+    }
+   },
+   "p_auc": 0.42857142857142855,
+   "p_gross": 0.6190476190476191,
+   "null_auc_mean": 0.49239241179601156,
+   "symbol": "BTCUSDT",
+   "deflated_sharpe": 0.0,
+   "gate": {
+    "symbol": "BTCUSDT h=40 w=3.0",
+    "passed": false,
+    "checks": [
+     {
+      "check": "enough_trades",
+      "value": 504,
+      "required": ">= 300",
+      "passed": true
+     },
+     {
+      "check": "auc_beats_null",
+      "value": 0.42857142857142855,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "gross_edge_beats_null",
+      "value": 0.6190476190476191,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "net_edge_positive_bp",
+      "value": -25.461050062405313,
+      "required": "> 0.0",
+      "passed": false
+     },
+     {
+      "check": "deflated_sharpe",
+      "value": 0.0,
+      "required": ">= 0.95",
+      "passed": false
+     },
+     {
+      "check": "drawdown_ok",
+      "value": 1.3154690274558063,
+      "required": "<= 0.3",
+      "passed": false
+     },
+     {
+      "check": "null_control_sane",
+      "value": 0.49239241179601156,
+      "required": "in [0.45, 0.55]",
+      "passed": true
+     }
+    ]
+   },
+   "low_cost_net_bp": -7.4610500624053255
+  },
+  {
+   "horizon": 40,
+   "width": 4.0,
+   "n_labels": 6169,
+   "primary": {
+    "metrics": {
+     "max_drawdown": 0.6533258794377148,
+     "n_trades": 332,
+     "hit_rate": 0.4939759036144578,
+     "gross_mean": 0.0005506035669008625,
+     "net_mean": -0.0018493964330991367,
+     "net_total": -0.6139996157889134,
+     "net_sharpe_trade": -0.1658364730670809,
+     "net_sharpe_ann": -7.712419569735885,
+     "auc": 0.5110243081748209
+    }
+   },
+   "low_cost_sensitivity": {
+    "metrics": {
+     "max_drawdown": 0.1531637020418445,
+     "n_trades": 332,
+     "hit_rate": 0.5060240963855421,
+     "gross_mean": 0.0005506035669008625,
+     "net_mean": -4.939643309913802e-05,
+     "net_total": -0.016399615788913822,
+     "net_sharpe_trade": -0.004429407400514842,
+     "net_sharpe_ann": -0.2059947832118047,
+     "auc": 0.5110243081748209
+    }
+   },
+   "p_auc": 0.047619047619047616,
+   "p_gross": 0.3333333333333333,
+   "null_auc_mean": 0.4898182671165661,
+   "symbol": "BTCUSDT",
+   "deflated_sharpe": 1.346134315127756e-10,
+   "gate": {
+    "symbol": "BTCUSDT h=40 w=4.0",
+    "passed": false,
+    "checks": [
+     {
+      "check": "enough_trades",
+      "value": 332,
+      "required": ">= 300",
+      "passed": true
+     },
+     {
+      "check": "auc_beats_null",
+      "value": 0.047619047619047616,
+      "required": "p <= 0.05",
+      "passed": true
+     },
+     {
+      "check": "gross_edge_beats_null",
+      "value": 0.3333333333333333,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "net_edge_positive_bp",
+      "value": -18.493964330991368,
+      "required": "> 0.0",
+      "passed": false
+     },
+     {
+      "check": "deflated_sharpe",
+      "value": 1.346134315127756e-10,
+      "required": ">= 0.95",
+      "passed": false
+     },
+     {
+      "check": "drawdown_ok",
+      "value": 0.6533258794377148,
+      "required": "<= 0.3",
+      "passed": false
+     },
+     {
+      "check": "null_control_sane",
+      "value": 0.4898182671165661,
+      "required": "in [0.45, 0.55]",
+      "passed": true
+     }
+    ]
+   },
+   "low_cost_net_bp": -0.4939643309913802
+  },
+  {
+   "horizon": 10,
+   "width": 2.0,
+   "n_labels": 5850,
+   "primary": {
+    "metrics": {
+     "max_drawdown": 1.8586012361705029,
+     "n_trades": 969,
+     "hit_rate": 0.49432404540763675,
+     "gross_mean": 0.0004894140598345323,
+     "net_mean": -0.0019105859401654672,
+     "net_total": -1.8513577760203377,
+     "net_sharpe_trade": -0.18474298081403703,
+     "net_sharpe_ann": -14.67700589779785,
+     "auc": 0.5049549641101768
+    }
+   },
+   "low_cost_sensitivity": {
+    "metrics": {
+     "max_drawdown": 0.30161996752500864,
+     "n_trades": 969,
+     "hit_rate": 0.52218782249742,
+     "gross_mean": 0.0004894140598345323,
+     "net_mean": -0.000110585940165468,
+     "net_total": -0.10715777602033849,
+     "net_sharpe_trade": -0.010693042271902176,
+     "net_sharpe_ann": -0.8495145190284019,
+     "auc": 0.5049549641101768
+    }
+   },
+   "p_auc": 0.42857142857142855,
+   "p_gross": 0.19047619047619047,
+   "null_auc_mean": 0.49872599376425375,
+   "symbol": "ETHUSDT",
+   "deflated_sharpe": 0.0,
+   "gate": {
+    "symbol": "ETHUSDT h=10 w=2.0",
+    "passed": false,
+    "checks": [
+     {
+      "check": "enough_trades",
+      "value": 969,
+      "required": ">= 300",
+      "passed": true
+     },
+     {
+      "check": "auc_beats_null",
+      "value": 0.42857142857142855,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "gross_edge_beats_null",
+      "value": 0.19047619047619047,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "net_edge_positive_bp",
+      "value": -19.105859401654673,
+      "required": "> 0.0",
+      "passed": false
+     },
+     {
+      "check": "deflated_sharpe",
+      "value": 0.0,
+      "required": ">= 0.95",
+      "passed": false
+     },
+     {
+      "check": "drawdown_ok",
+      "value": 1.8586012361705029,
+      "required": "<= 0.3",
+      "passed": false
+     },
+     {
+      "check": "null_control_sane",
+      "value": 0.49872599376425375,
+      "required": "in [0.45, 0.55]",
+      "passed": true
+     }
+    ]
+   },
+   "low_cost_net_bp": -1.10585940165468
+  },
+  {
+   "horizon": 10,
+   "width": 3.0,
+   "n_labels": 5850,
+   "primary": {
+    "metrics": {
+     "max_drawdown": 1.7316179620161163,
+     "n_trades": 740,
+     "hit_rate": 0.45675675675675675,
+     "gross_mean": 7.127362442410064e-05,
+     "net_mean": -0.0023287263755758987,
+     "net_total": -1.723257517926165,
+     "net_sharpe_trade": -0.19586440774663977,
+     "net_sharpe_ann": -13.598124625101761,
+     "auc": 0.46047340283972327
+    }
+   },
+   "low_cost_sensitivity": {
+    "metrics": {
+     "max_drawdown": 0.46978915381519104,
+     "n_trades": 740,
+     "hit_rate": 0.5027027027027027,
+     "gross_mean": 7.127362442410064e-05,
+     "net_mean": -0.0005287263755758996,
+     "net_total": -0.39125751792616564,
+     "net_sharpe_trade": -0.04447009296512594,
+     "net_sharpe_ann": -3.0873902675154006,
+     "auc": 0.46047340283972327
+    }
+   },
+   "p_auc": 0.9523809523809523,
+   "p_gross": 0.5238095238095238,
+   "null_auc_mean": 0.5045396581899323,
+   "symbol": "ETHUSDT",
+   "deflated_sharpe": 0.0,
+   "gate": {
+    "symbol": "ETHUSDT h=10 w=3.0",
+    "passed": false,
+    "checks": [
+     {
+      "check": "enough_trades",
+      "value": 740,
+      "required": ">= 300",
+      "passed": true
+     },
+     {
+      "check": "auc_beats_null",
+      "value": 0.9523809523809523,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "gross_edge_beats_null",
+      "value": 0.5238095238095238,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "net_edge_positive_bp",
+      "value": -23.287263755758985,
+      "required": "> 0.0",
+      "passed": false
+     },
+     {
+      "check": "deflated_sharpe",
+      "value": 0.0,
+      "required": ">= 0.95",
+      "passed": false
+     },
+     {
+      "check": "drawdown_ok",
+      "value": 1.7316179620161163,
+      "required": "<= 0.3",
+      "passed": false
+     },
+     {
+      "check": "null_control_sane",
+      "value": 0.5045396581899323,
+      "required": "in [0.45, 0.55]",
+      "passed": true
+     }
+    ]
+   },
+   "low_cost_net_bp": -5.287263755758996
+  },
+  {
+   "horizon": 10,
+   "width": 4.0,
+   "n_labels": 5850,
+   "primary": {
+    "metrics": {
+     "max_drawdown": 1.57314816932287,
+     "n_trades": 646,
+     "hit_rate": 0.4241486068111455,
+     "gross_mean": -3.521388440074602e-05,
+     "net_mean": -0.0024352138844007457,
+     "net_total": -1.5731481693228817,
+     "net_sharpe_trade": -0.1938269629128517,
+     "net_sharpe_ann": -12.572975908657243,
+     "auc": 0.4440737469640297
+    }
+   },
+   "low_cost_sensitivity": {
+    "metrics": {
+     "max_drawdown": 0.5657582650450941,
+     "n_trades": 646,
+     "hit_rate": 0.49226006191950467,
+     "gross_mean": -3.521388440074602e-05,
+     "net_mean": -0.0006352138844007462,
+     "net_total": -0.4103481693228821,
+     "net_sharpe_trade": -0.050558835428030385,
+     "net_sharpe_ann": -3.279600579059808,
+     "auc": 0.4440737469640297
+    }
+   },
+   "p_auc": 0.9523809523809523,
+   "p_gross": 0.7619047619047619,
+   "null_auc_mean": 0.5050211513098162,
+   "symbol": "ETHUSDT",
+   "deflated_sharpe": 0.0,
+   "gate": {
+    "symbol": "ETHUSDT h=10 w=4.0",
+    "passed": false,
+    "checks": [
+     {
+      "check": "enough_trades",
+      "value": 646,
+      "required": ">= 300",
+      "passed": true
+     },
+     {
+      "check": "auc_beats_null",
+      "value": 0.9523809523809523,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "gross_edge_beats_null",
+      "value": 0.7619047619047619,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "net_edge_positive_bp",
+      "value": -24.352138844007456,
+      "required": "> 0.0",
+      "passed": false
+     },
+     {
+      "check": "deflated_sharpe",
+      "value": 0.0,
+      "required": ">= 0.95",
+      "passed": false
+     },
+     {
+      "check": "drawdown_ok",
+      "value": 1.57314816932287,
+      "required": "<= 0.3",
+      "passed": false
+     },
+     {
+      "check": "null_control_sane",
+      "value": 0.5050211513098162,
+      "required": "in [0.45, 0.55]",
+      "passed": true
+     }
+    ]
+   },
+   "low_cost_net_bp": -6.352138844007462
+  },
+  {
+   "horizon": 20,
+   "width": 2.0,
+   "n_labels": 5840,
+   "primary": {
+    "metrics": {
+     "max_drawdown": 1.5168822524272776,
+     "n_trades": 820,
+     "hit_rate": 0.526829268292683,
+     "gross_mean": 0.0005752240589142826,
+     "net_mean": -0.0018247759410857168,
+     "net_total": -1.4963162716902878,
+     "net_sharpe_trade": -0.17458419512314,
+     "net_sharpe_ann": -12.759083652307265,
+     "auc": 0.5129994253967499
+    }
+   },
+   "low_cost_sensitivity": {
+    "metrics": {
+     "max_drawdown": 0.30161318348536525,
+     "n_trades": 820,
+     "hit_rate": 0.5329268292682927,
+     "gross_mean": 0.0005752240589142826,
+     "net_mean": -2.477594108571767e-05,
+     "net_total": -0.02031627169028849,
+     "net_sharpe_trade": -0.0023704212859660726,
+     "net_sharpe_ann": -0.17323677814889546,
+     "auc": 0.5129994253967499
+    }
+   },
+   "p_auc": 0.38095238095238093,
+   "p_gross": 0.2857142857142857,
+   "null_auc_mean": 0.5008217506882795,
+   "symbol": "ETHUSDT",
+   "deflated_sharpe": 0.0,
+   "gate": {
+    "symbol": "ETHUSDT h=20 w=2.0",
+    "passed": false,
+    "checks": [
+     {
+      "check": "enough_trades",
+      "value": 820,
+      "required": ">= 300",
+      "passed": true
+     },
+     {
+      "check": "auc_beats_null",
+      "value": 0.38095238095238093,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "gross_edge_beats_null",
+      "value": 0.2857142857142857,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "net_edge_positive_bp",
+      "value": -18.247759410857167,
+      "required": "> 0.0",
+      "passed": false
+     },
+     {
+      "check": "deflated_sharpe",
+      "value": 0.0,
+      "required": ">= 0.95",
+      "passed": false
+     },
+     {
+      "check": "drawdown_ok",
+      "value": 1.5168822524272776,
+      "required": "<= 0.3",
+      "passed": false
+     },
+     {
+      "check": "null_control_sane",
+      "value": 0.5008217506882795,
+      "required": "in [0.45, 0.55]",
+      "passed": true
+     }
+    ]
+   },
+   "low_cost_net_bp": -0.2477594108571767
+  },
+  {
+   "horizon": 20,
+   "width": 3.0,
+   "n_labels": 5840,
+   "primary": {
+    "metrics": {
+     "max_drawdown": 1.2793125695759073,
+     "n_trades": 552,
+     "hit_rate": 0.49094202898550726,
+     "gross_mean": 0.0001974278670358252,
+     "net_mean": -0.0022025721329641743,
+     "net_total": -1.2158198173962242,
+     "net_sharpe_trade": -0.16329579193723992,
+     "net_sharpe_ann": -9.791566228007547,
+     "auc": 0.48822610135723343
+    }
+   },
+   "low_cost_sensitivity": {
+    "metrics": {
+     "max_drawdown": 0.6400629523665775,
+     "n_trades": 552,
+     "hit_rate": 0.5036231884057971,
+     "gross_mean": 0.0001974278670358252,
+     "net_mean": -0.0004025721329641752,
+     "net_total": -0.2222198173962247,
+     "net_sharpe_trade": -0.029846166797624734,
+     "net_sharpe_ann": -1.7896402312891226,
+     "auc": 0.48822610135723343
+    }
+   },
+   "p_auc": 0.5714285714285714,
+   "p_gross": 0.6666666666666666,
+   "null_auc_mean": 0.5014286982293193,
+   "symbol": "ETHUSDT",
+   "deflated_sharpe": 1.1657341758564144e-15,
+   "gate": {
+    "symbol": "ETHUSDT h=20 w=3.0",
+    "passed": false,
+    "checks": [
+     {
+      "check": "enough_trades",
+      "value": 552,
+      "required": ">= 300",
+      "passed": true
+     },
+     {
+      "check": "auc_beats_null",
+      "value": 0.5714285714285714,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "gross_edge_beats_null",
+      "value": 0.6666666666666666,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "net_edge_positive_bp",
+      "value": -22.025721329641744,
+      "required": "> 0.0",
+      "passed": false
+     },
+     {
+      "check": "deflated_sharpe",
+      "value": 1.1657341758564144e-15,
+      "required": ">= 0.95",
+      "passed": false
+     },
+     {
+      "check": "drawdown_ok",
+      "value": 1.2793125695759073,
+      "required": "<= 0.3",
+      "passed": false
+     },
+     {
+      "check": "null_control_sane",
+      "value": 0.5014286982293193,
+      "required": "in [0.45, 0.55]",
+      "passed": true
+     }
+    ]
+   },
+   "low_cost_net_bp": -4.025721329641752
+  },
+  {
+   "horizon": 20,
+   "width": 4.0,
+   "n_labels": 5840,
+   "primary": {
+    "metrics": {
+     "max_drawdown": 1.1563007151665996,
+     "n_trades": 409,
+     "hit_rate": 0.4547677261613692,
+     "gross_mean": -0.0002525709694103107,
+     "net_mean": -0.00265257096941031,
+     "net_total": -1.0849015264888169,
+     "net_sharpe_trade": -0.16407365819397188,
+     "net_sharpe_ann": -8.46853230991751,
+     "auc": 0.4559169557501807
+    }
+   },
+   "low_cost_sensitivity": {
+    "metrics": {
+     "max_drawdown": 0.6179535497396933,
+     "n_trades": 409,
+     "hit_rate": 0.48655256723716384,
+     "gross_mean": -0.0002525709694103107,
+     "net_mean": -0.0008525709694103111,
+     "net_total": -0.34870152648881725,
+     "net_sharpe_trade": -0.05273541761343644,
+     "net_sharpe_ann": -2.7218969385591927,
+     "auc": 0.4559169557501807
+    }
+   },
+   "p_auc": 0.9047619047619048,
+   "p_gross": 0.7142857142857143,
+   "null_auc_mean": 0.501558128223873,
+   "symbol": "ETHUSDT",
+   "deflated_sharpe": 9.160117109274779e-12,
+   "gate": {
+    "symbol": "ETHUSDT h=20 w=4.0",
+    "passed": false,
+    "checks": [
+     {
+      "check": "enough_trades",
+      "value": 409,
+      "required": ">= 300",
+      "passed": true
+     },
+     {
+      "check": "auc_beats_null",
+      "value": 0.9047619047619048,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "gross_edge_beats_null",
+      "value": 0.7142857142857143,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "net_edge_positive_bp",
+      "value": -26.525709694103103,
+      "required": "> 0.0",
+      "passed": false
+     },
+     {
+      "check": "deflated_sharpe",
+      "value": 9.160117109274779e-12,
+      "required": ">= 0.95",
+      "passed": false
+     },
+     {
+      "check": "drawdown_ok",
+      "value": 1.1563007151665996,
+      "required": "<= 0.3",
+      "passed": false
+     },
+     {
+      "check": "null_control_sane",
+      "value": 0.501558128223873,
+      "required": "in [0.45, 0.55]",
+      "passed": true
+     }
+    ]
+   },
+   "low_cost_net_bp": -8.525709694103112
+  },
+  {
+   "horizon": 40,
+   "width": 2.0,
+   "n_labels": 5820,
+   "primary": {
+    "metrics": {
+     "max_drawdown": 1.7098702287536232,
+     "n_trades": 806,
+     "hit_rate": 0.5198511166253101,
+     "gross_mean": 0.00029109852492603834,
+     "net_mean": -0.0021089014750739613,
+     "net_total": -1.6997745889096127,
+     "net_sharpe_trade": -0.18164688834066894,
+     "net_sharpe_ann": -13.161431177927627,
+     "auc": 0.5114018826450177
+    }
+   },
+   "low_cost_sensitivity": {
+    "metrics": {
+     "max_drawdown": 0.44288535051702094,
+     "n_trades": 806,
+     "hit_rate": 0.5223325062034739,
+     "gross_mean": 0.00029109852492603834,
+     "net_mean": -0.0003089014750739619,
+     "net_total": -0.24897458890961327,
+     "net_sharpe_trade": -0.026606739297320665,
+     "net_sharpe_ann": -1.927821452542581,
+     "auc": 0.5114018826450177
+    }
+   },
+   "p_auc": 0.3333333333333333,
+   "p_gross": 0.5238095238095238,
+   "null_auc_mean": 0.5007331073101263,
+   "symbol": "ETHUSDT",
+   "deflated_sharpe": 0.0,
+   "gate": {
+    "symbol": "ETHUSDT h=40 w=2.0",
+    "passed": false,
+    "checks": [
+     {
+      "check": "enough_trades",
+      "value": 806,
+      "required": ">= 300",
+      "passed": true
+     },
+     {
+      "check": "auc_beats_null",
+      "value": 0.3333333333333333,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "gross_edge_beats_null",
+      "value": 0.5238095238095238,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "net_edge_positive_bp",
+      "value": -21.089014750739615,
+      "required": "> 0.0",
+      "passed": false
+     },
+     {
+      "check": "deflated_sharpe",
+      "value": 0.0,
+      "required": ">= 0.95",
+      "passed": false
+     },
+     {
+      "check": "drawdown_ok",
+      "value": 1.7098702287536232,
+      "required": "<= 0.3",
+      "passed": false
+     },
+     {
+      "check": "null_control_sane",
+      "value": 0.5007331073101263,
+      "required": "in [0.45, 0.55]",
+      "passed": true
+     }
+    ]
+   },
+   "low_cost_net_bp": -3.0890147507396186
+  },
+  {
+   "horizon": 40,
+   "width": 3.0,
+   "n_labels": 5820,
+   "primary": {
+    "metrics": {
+     "max_drawdown": 1.1498994857093325,
+     "n_trades": 467,
+     "hit_rate": 0.5096359743040685,
+     "gross_mean": 3.950895591228974e-05,
+     "net_mean": -0.0023604910440877093,
+     "net_total": -1.1023493175889603,
+     "net_sharpe_trade": -0.16421154514371955,
+     "net_sharpe_ann": -9.056695397963704,
+     "auc": 0.47851198831936587
+    }
+   },
+   "low_cost_sensitivity": {
+    "metrics": {
+     "max_drawdown": 0.520830833087641,
+     "n_trades": 467,
+     "hit_rate": 0.5096359743040685,
+     "gross_mean": 3.950895591228974e-05,
+     "net_mean": -0.0005604910440877105,
+     "net_total": -0.2617493175889608,
+     "net_sharpe_trade": -0.03899150586459063,
+     "net_sharpe_ann": -2.150483337906883,
+     "auc": 0.47851198831936587
+    }
+   },
+   "p_auc": 0.8095238095238095,
+   "p_gross": 0.5714285714285714,
+   "null_auc_mean": 0.499020279157135,
+   "symbol": "ETHUSDT",
+   "deflated_sharpe": 6.400435736964027e-14,
+   "gate": {
+    "symbol": "ETHUSDT h=40 w=3.0",
+    "passed": false,
+    "checks": [
+     {
+      "check": "enough_trades",
+      "value": 467,
+      "required": ">= 300",
+      "passed": true
+     },
+     {
+      "check": "auc_beats_null",
+      "value": 0.8095238095238095,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "gross_edge_beats_null",
+      "value": 0.5714285714285714,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "net_edge_positive_bp",
+      "value": -23.60491044087709,
+      "required": "> 0.0",
+      "passed": false
+     },
+     {
+      "check": "deflated_sharpe",
+      "value": 6.400435736964027e-14,
+      "required": ">= 0.95",
+      "passed": false
+     },
+     {
+      "check": "drawdown_ok",
+      "value": 1.1498994857093325,
+      "required": "<= 0.3",
+      "passed": false
+     },
+     {
+      "check": "null_control_sane",
+      "value": 0.499020279157135,
+      "required": "in [0.45, 0.55]",
+      "passed": true
+     }
+    ]
+   },
+   "low_cost_net_bp": -5.604910440877105
+  },
+  {
+   "horizon": 40,
+   "width": 4.0,
+   "n_labels": 5820,
+   "primary": {
+    "metrics": {
+     "max_drawdown": 0.606185943866696,
+     "n_trades": 320,
+     "hit_rate": 0.509375,
+     "gross_mean": 0.0011455738919698478,
+     "net_mean": -0.0012544261080301516,
+     "net_total": -0.4014163545696485,
+     "net_sharpe_trade": -0.07035282547991904,
+     "net_sharpe_ann": -3.211915911111494,
+     "auc": 0.47466137307388206
+    }
+   },
+   "low_cost_sensitivity": {
+    "metrics": {
+     "max_drawdown": 0.2829359867992579,
+     "n_trades": 320,
+     "hit_rate": 0.521875,
+     "gross_mean": 0.0011455738919698478,
+     "net_mean": 0.0005455738919698473,
+     "net_total": 0.17458364543035113,
+     "net_sharpe_trade": 0.030597788552430467,
+     "net_sharpe_ann": 1.396923623549819,
+     "auc": 0.47466137307388206
+    }
+   },
+   "p_auc": 0.8571428571428571,
+   "p_gross": 0.2857142857142857,
+   "null_auc_mean": 0.5007893538290246,
+   "symbol": "ETHUSDT",
+   "deflated_sharpe": 7.609512572781529e-06,
+   "gate": {
+    "symbol": "ETHUSDT h=40 w=4.0",
+    "passed": false,
+    "checks": [
+     {
+      "check": "enough_trades",
+      "value": 320,
+      "required": ">= 300",
+      "passed": true
+     },
+     {
+      "check": "auc_beats_null",
+      "value": 0.8571428571428571,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "gross_edge_beats_null",
+      "value": 0.2857142857142857,
+      "required": "p <= 0.05",
+      "passed": false
+     },
+     {
+      "check": "net_edge_positive_bp",
+      "value": -12.544261080301515,
+      "required": "> 0.0",
+      "passed": false
+     },
+     {
+      "check": "deflated_sharpe",
+      "value": 7.609512572781529e-06,
+      "required": ">= 0.95",
+      "passed": false
+     },
+     {
+      "check": "drawdown_ok",
+      "value": 0.606185943866696,
+      "required": "<= 0.3",
+      "passed": false
+     },
+     {
+      "check": "null_control_sane",
+      "value": 0.5007893538290246,
+      "required": "in [0.45, 0.55]",
+      "passed": true
+     }
+    ]
+   },
+   "low_cost_net_bp": 5.455738919698473
+  }
+ ]
+}
