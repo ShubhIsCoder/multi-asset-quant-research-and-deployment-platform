@@ -7,10 +7,13 @@ Every run is logged to MLflow (local ./mlruns by default); the experiment's run 
 trial counter used to deflate the Sharpe ratio.
 """
 import argparse
+import json
 import os
 
-import numpy as np
-import pandas as pd
+os.environ.setdefault("GIT_PYTHON_REFRESH", "quiet")  # no git inside the container
+
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
 
 from backtest.metrics import deflated_sharpe, summarize
 from backtest.simple import round_trip_cost, sequential_trades
@@ -100,36 +103,52 @@ def empirical_p(real_value, null_values) -> float:
     return float((1 + (v >= real_value).sum()) / (1 + len(v)))
 
 
-def log_mlflow(name, args, real, nulls, net):
+def _clean(x):
+    """JSON-safe: numpy scalars -> python, NaN/inf -> None."""
+    if isinstance(x, dict):
+        return {k: _clean(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_clean(v) for v in x]
+    if isinstance(x, (np.floating, float)):
+        return float(x) if np.isfinite(x) else None
+    if isinstance(x, np.integer):
+        return int(x)
+    return x
+
+
+def log_mlflow(name, args, result, experiment):
     # Local dev uses the file store (no server needed on an 8 GB laptop). Newer MLflow wants an
     # explicit opt-in; point MLFLOW_TRACKING_URI at the MLflow server for the real setup.
     os.environ.setdefault("MLFLOW_ALLOW_FILE_STORE", "true")
     import mlflow
     mlflow.set_tracking_uri(os.environ.get("MLFLOW_TRACKING_URI", "file:./mlruns"))
-    exp = mlflow.set_experiment("baseline")
+    exp = mlflow.set_experiment(experiment)
     prior = mlflow.search_runs(experiment_ids=[exp.experiment_id])
-    n_trials = len(prior) + 1
+    n_trials = len(prior) + 1  # every run in this experiment is a trial we must pay for
     sr_var = None
     if "metrics.net_sharpe_trade" in prior and prior["metrics.net_sharpe_trade"].notna().sum() > 1:
         sr_var = float(prior["metrics.net_sharpe_trade"].dropna().var())
-    dsr = deflated_sharpe(net, n_trials, sr_var)
-    metrics = {k: v for k, v in real.items() if np.isfinite(v)}
-    null_auc = [x["auc"] for x in nulls if np.isfinite(x["auc"])]
-    metrics["null_auc_mean"] = float(np.mean(null_auc)) if null_auc else 0.5
-    metrics["p_auc"] = empirical_p(real["auc"], [x["auc"] for x in nulls])
-    metrics["p_gross"] = empirical_p(real["gross_mean"], [x["gross_mean"] for x in nulls])
+    dsr = deflated_sharpe(result["net_returns"], n_trials, sr_var)
+    metrics = {k: v for k, v in result["metrics"].items() if v is not None}
+    for k in ("p_auc", "p_gross", "null_auc_mean"):
+        if result[k] is not None:
+            metrics[k] = result[k]
     metrics["n_trials"] = n_trials
     metrics["deflated_sharpe"] = dsr if np.isfinite(dsr) else 0.0
     with mlflow.start_run(run_name=name):
         mlflow.log_params(dict(vars(args)))
         mlflow.log_metrics(metrics)
-    return n_trials, dsr
+    return n_trials, float(dsr)
 
 
 def main() -> None:
+    # Files must stay writable for every container: Spark runs as root, Airflow as uid 50000
+    # (both in group 0), and the repo is a shared bind mount. 002 => group-writable files.
+    os.umask(0o002)
     ap = argparse.ArgumentParser()
     ap.add_argument("--synthetic", type=float, default=None, help="rho of synthetic AR(1) returns")
     ap.add_argument("--path", default="data/sample/dollar_bars.parquet")
+    ap.add_argument("--symbols", nargs="*", help="only these symbols (default: all in the file)")
     ap.add_argument("--n", type=int, default=4000)
     ap.add_argument("--horizon", type=int, default=10)
     ap.add_argument("--pt", type=float, default=3.0)
@@ -141,6 +160,8 @@ def main() -> None:
     ap.add_argument("--slippage-bps", type=float, default=2.0)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--n-null", type=int, default=10, help="shifted-label null runs")
+    ap.add_argument("--experiment", help="MLflow experiment name (default: baseline[-synthetic])")
+    ap.add_argument("--out-json", help="write results as JSON; {symbol} is substituted")
     ap.add_argument("--no-mlflow", action="store_true")
     args = ap.parse_args()
 
@@ -149,12 +170,26 @@ def main() -> None:
         frames = {f"SYN_rho{args.synthetic}": make_bars(args.n, args.synthetic, seed=args.seed)}
     else:
         allbars = pd.read_parquet(args.path)
-        frames = {s: b for s, b in allbars.groupby("symbol")}
+        frames = {s: b for s, b in allbars.groupby("symbol")
+                  if not args.symbols or s in args.symbols}
+        if not frames:
+            raise SystemExit(f"no bars for symbols {args.symbols} in {args.path}")
+    experiment = args.experiment or ("baseline-synthetic" if args.synthetic is not None
+                                     else "baseline")
 
     for name, bars in frames.items():
         real, nulls, net, n_lab = run(bars, args, name)
         auc_null = np.array([x["auc"] for x in nulls], dtype=float)
         gross_null = np.array([x["gross_mean"] for x in nulls], dtype=float)
+        result = {
+            "symbol": name, "n_bars": len(bars), "n_labels": n_lab, "metrics": dict(real),
+            "p_auc": empirical_p(real["auc"], auc_null),
+            "p_gross": empirical_p(real["gross_mean"], gross_null),
+            "null_auc_mean": float(np.nanmean(auc_null)) if len(auc_null) else None,
+            "null_auc_sd": float(np.nanstd(auc_null)) if len(auc_null) else None,
+            "n_trials": 1, "deflated_sharpe": float(deflated_sharpe(net, 1)),
+            "net_returns": net, "config": dict(vars(args)),
+        }
         print(f"\n== {name}: {len(bars)} bars, {n_lab} labels ==")
         print(f"model  AUC={real['auc']:.3f} trades={real['n_trades']} hit={real['hit_rate']:.2f} "
               f"gross/trade={real['gross_mean']*1e4:+.1f}bp "
@@ -163,12 +198,19 @@ def main() -> None:
         print(f"null   AUC={np.nanmean(auc_null):.3f}+-{np.nanstd(auc_null):.3f} "
               f"gross/trade={np.nanmean(gross_null)*1e4:+.1f}+-{np.nanstd(gross_null)*1e4:.1f}bp "
               f"({len(nulls)} shifted-label runs)")
-        print(f"empirical p: AUC={empirical_p(real['auc'], auc_null):.3f} "
-              f"gross={empirical_p(real['gross_mean'], gross_null):.3f} "
+        print(f"empirical p: AUC={result['p_auc']:.3f} gross={result['p_gross']:.3f} "
               "(small = unlikely by chance)")
         if not args.no_mlflow:
-            n_trials, dsr = log_mlflow(name, args, real, nulls, net)
-            print(f"MLflow trials so far: {n_trials} | Deflated Sharpe (P[SR>0]): {dsr:.3f}")
+            result["n_trials"], result["deflated_sharpe"] = log_mlflow(name, args, result,
+                                                                      experiment)
+            print(f"MLflow trials so far: {result['n_trials']} | "
+                  f"Deflated Sharpe (P[SR>0]): {result['deflated_sharpe']:.3f}")
+        if args.out_json:
+            path = args.out_json.format(symbol=name)
+            os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+            result["net_returns"] = [float(x) for x in net]
+            with open(path, "w") as f:
+                json.dump(_clean(result), f)
 
 
 if __name__ == "__main__":

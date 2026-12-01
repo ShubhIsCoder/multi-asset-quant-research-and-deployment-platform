@@ -49,7 +49,10 @@ def summarize(gross, net, years: float) -> dict:
     n = len(net)
     sr = per_trade_sharpe(net)
     ann = sr * sqrt(n / years) if n > 1 and years > 0 and not np.isnan(sr) else float("nan")
+    equity = np.concatenate([[0.0], np.cumsum(net)])  # cumulative log return, trade by trade
+    max_dd = float((np.maximum.accumulate(equity) - equity).max()) if n else float("nan")
     return {
+        "max_drawdown": max_dd,
         "n_trades": n,
         "hit_rate": float((net > 0).mean()) if n else float("nan"),
         "gross_mean": float(np.mean(gross)) if n else float("nan"),

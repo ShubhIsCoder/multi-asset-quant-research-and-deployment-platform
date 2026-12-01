@@ -15,6 +15,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import shutil
 import tempfile
 import time
@@ -232,6 +233,9 @@ def merge(out_dir, symbols) -> dict:
 
 
 def main() -> None:
+    # Files must stay writable for every container: Spark runs as root, Airflow as uid 50000
+    # (both in group 0), and the repo is a shared bind mount. 002 => group-writable files.
+    os.umask(0o002)
     ap = argparse.ArgumentParser()
     ap.add_argument("--symbols", nargs="+", default=["BTCUSDT", "ETHUSDT"])
     ap.add_argument("--start", required=True, help="YYYY-MM-DD (first `warmup` days emit no bars)")

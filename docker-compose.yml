@@ -13,16 +13,20 @@ x-airflow: &airflow
     <<: *s3-env
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
     AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+    PYTHONPATH: /opt/airflow/repo
+    QUANTLAB_REPO: /opt/airflow/repo
     AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres/airflow
   volumes:
     - ./dags:/opt/airflow/dags
-    - ./pipelines:/opt/airflow/pipelines
+    - .:/opt/airflow/repo
   depends_on:
     postgres:
       condition: service_healthy
 
 services:
   postgres:
+    profiles: ["mlops"]
     image: postgres:16
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -67,6 +71,7 @@ services:
     volumes: [redpandadata:/var/lib/redpanda/data]
 
   console:
+    profiles: ["ui"]
     image: redpandadata/console:v2.6.0
     environment:
       KAFKA_BROKERS: redpanda:9092
@@ -88,6 +93,7 @@ services:
     depends_on: [redpanda, minio]
 
   mlflow:
+    profiles: ["mlops"]
     build: ./docker/mlflow
     environment:
       <<: *s3-env
@@ -101,12 +107,14 @@ services:
         condition: service_healthy
 
   airflow-init:
+    profiles: ["mlops"]
     <<: *airflow
     command: >
       bash -c "airflow db migrate && airflow users create --username admin --password admin
       --firstname Quant --lastname Lab --role Admin --email admin@example.com || true"
 
   airflow-web:
+    profiles: ["mlops"]
     <<: *airflow
     command: webserver
     ports: ["8082:8080"]
@@ -115,6 +123,7 @@ services:
         condition: service_completed_successfully
 
   airflow-scheduler:
+    profiles: ["mlops"]
     <<: *airflow
     command: scheduler
     depends_on:
